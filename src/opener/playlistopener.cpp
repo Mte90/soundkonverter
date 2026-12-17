@@ -12,6 +12,7 @@
 #include "playlistopener.h"
 #include "../options.h"
 #include "../config.h"
+#include "settings.h"
 #include "../codecproblems.h"
 
 #include <QApplication>
@@ -21,7 +22,6 @@
 #include <QLayout>
 #include <QHBoxLayout>
 #include <QMessageBox>
-#include <QSettings>
 #include <klocalizedstring.h>
 #include <QFileDialog>
 #include <QDir>
@@ -71,14 +71,14 @@ PlaylistOpener::PlaylistOpener( Config *_config, QWidget *parent, Qt::WindowFlag
         // Prevent the dialog from beeing too wide because of the directory history
     if( parent && width() > parent->width() )
         resize( QSize(parent->width()-fontHeight,sizeHint().height()) );
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     // removed KConfigGroup
     restoreGeometry( settings.value( "PlaylistOpener/geometry" ).toByteArray() );
 }
 
 PlaylistOpener::~PlaylistOpener()
 {
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     // removed KConfigGroup
     settings.setValue( "PlaylistOpener/geometry", saveGeometry() );
 }

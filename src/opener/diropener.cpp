@@ -1,6 +1,7 @@
 
 #include "diropener.h"
 #include "../config.h"
+#include "settings.h"
 #include "../options.h"
 #include "../codecproblems.h"
 
@@ -14,7 +15,6 @@
 #include <QListWidget>
 #include <QLineEdit>
 #include <QMessageBox>
-#include <QSettings>
 #include <QStandardPaths>
 #include <QFileDialog>
 #include <klocalizedstring.h>
@@ -165,13 +165,13 @@ DirOpener::DirOpener( Config *_config, Mode _mode, QWidget *parent, Qt::WindowFl
         // Prevent the dialog from beeing too wide because of the directory history
     if( parent && width() > parent->width() )
         resize( parent->width()-fontHeight, sizeHint().height() );
-    QSettings settings( "soundkonverterrc", QSettings::IniFormat );
+    QSettings settings = appSettings();
     restoreGeometry( settings.value( "DirOpener/geometry" ).toByteArray() );
 }
 
 DirOpener::~DirOpener()
 {
-    QSettings settings( "soundkonverterrc", QSettings::IniFormat );
+    QSettings settings = appSettings();
     settings.setValue( "DirOpener/geometry", saveGeometry() );
 }
 

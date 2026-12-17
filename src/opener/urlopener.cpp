@@ -13,6 +13,7 @@
 #include "urlopener.h"
 #include "../options.h"
 #include "../config.h"
+#include "settings.h"
 
 #include <QApplication>
 #include <QLocale>
@@ -20,7 +21,6 @@
 #include <QLabel>
 #include <QLayout>
 #include <QMessageBox>
-#include <QSettings>
 
 #include <QLineEdit>
 #include <QDir>
@@ -99,13 +99,13 @@ UrlOpener::UrlOpener( Config *_config, QWidget *parent, Qt::WindowFlags f )
         // Prevent the dialog from beeing too wide because of the directory history
     if( parent && width() > parent->width() )
         resize( QSize(parent->width()-fontHeight,sizeHint().height()) );
-QSettings settings("soundkonverterrc", QSettings::IniFormat);
+QSettings settings = appSettings();
 // Group: UrlOpener
 settings.beginGroup("UrlOpener"); resize(settings.value("size", QSize(600, 400)).toSize()); settings.endGroup();}
 
 UrlOpener::~UrlOpener()
 {
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     // Group: UrlOpener
     settings.beginGroup("UrlOpener"); settings.setValue("size", size()); settings.endGroup();
 }

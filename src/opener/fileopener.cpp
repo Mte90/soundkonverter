@@ -12,6 +12,7 @@
 #include "fileopener.h"
 #include "../options.h"
 #include "../config.h"
+#include "settings.h"
 #include "../codecproblems.h"
 
 #include <QApplication>
@@ -25,7 +26,6 @@
 #include <QFileDialog>
 #include <QDir>
 #include <QIcon>
-#include <QSettings>
 #include <QFontMetrics>
 
 
@@ -87,7 +87,7 @@ FileOpener::FileOpener( Config *_config, QWidget *parent, Qt::WindowFlags f )
     fileDialog->setFileMode( QFileDialog::ExistingFiles );
     
     // Load saved dialog size from config
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     QSize savedSize = settings.value( "FileOpener/size" ).toSize();
     if( !savedSize.isEmpty() )
         fileDialog->resize( savedSize );

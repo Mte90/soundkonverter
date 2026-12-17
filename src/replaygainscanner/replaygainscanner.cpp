@@ -5,6 +5,7 @@
 #include "replaygainprocessor.h"
 #include "config.h"
 #include "logger.h"
+#include "settings.h"
 #include "combobutton.h"
 #include "opener/diropener.h"
 #include "codecproblems.h"
@@ -15,7 +16,6 @@
 #include <QLocale>
 #include <QPushButton>
 #include <QMessageBox>
-#include <QSettings>
 #include <klocalizedstring.h>
 
 #include <QApplication>
@@ -116,14 +116,14 @@ ReplayGainScanner::ReplayGainScanner( Config* _config, Logger* _logger, bool sho
 
 
     resize( QSize(60*fontHeight,40*fontHeight) );
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     // removed KConfigGroup
     restoreGeometry( settings.value( "ReplayGainScanner/geometry" ).toByteArray() );
 }
 
 ReplayGainScanner::~ReplayGainScanner()
 {
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     // removed KConfigGroup
     settings.setValue( "ReplayGainScanner/geometry", saveGeometry() );
 }

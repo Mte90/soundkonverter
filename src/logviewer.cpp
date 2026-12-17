@@ -13,7 +13,7 @@
 #include <QTextEdit>
 #include <QFileDialog>
 #include <QMessageBox>
-#include <QSettings>
+#include "settings.h"
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 
@@ -58,14 +58,14 @@ LogViewer::LogViewer( Logger* _logger, QWidget *parent, Qt::WindowFlags f )
     refillLogs();
 
     resize( QSize(60*fontHeight,40*fontHeight) );
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     settings.beginGroup( "LogViewer" );
     restoreGeometry( settings.value("geometry").toByteArray() );
     settings.endGroup();}
 
 LogViewer::~LogViewer()
 {
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     settings.beginGroup( "LogViewer" );
     settings.setValue( "geometry", saveGeometry() );
     settings.endGroup();

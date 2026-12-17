@@ -1,5 +1,6 @@
 
 #include "logger.h"
+#include "settings.h"
 
 #include <QLocale>
 #include <QStandardPaths>
@@ -7,7 +8,6 @@
 #include <cstdlib>
 #include <ctime>
 
-#include <QSettings>
 #include <KLocalizedString>
 
 
@@ -37,7 +37,7 @@ LoggerItem::~LoggerItem()
 Logger::Logger( QObject *parent)
     : QObject( parent )
 {
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     settings.beginGroup( "General" );
     writeLogFiles = settings.value( "writeLogFiles", false ).toBool();
     settings.endGroup();

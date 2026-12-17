@@ -2,6 +2,7 @@
 #include "cdopener.h"
 #include "../metadata/tagengine.h"
 #include "../config.h"
+#include "settings.h"
 #include "../options.h"
 #include "../outputdirectory.h"
 #include "../global.h"
@@ -15,7 +16,6 @@
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QStandardPaths>
-#include <QSettings>
 #include <QHeaderView>
 #include <QInputDialog>
 #include <QIcon>
@@ -494,13 +494,13 @@ CDOpener::CDOpener( Config *_config, const QString& _device, QWidget *parent, Qt
     if( parent && width() > parent->width() )
         resize( parent->width()-fontHeight, sizeHint().height() );
 
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     restoreGeometry( settings.value( "CDOpener/geometry" ).toByteArray() );
 }
 
 CDOpener::~CDOpener()
 {
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
     settings.setValue( "CDOpener/geometry", saveGeometry() );
 
     if( cdParanoia )

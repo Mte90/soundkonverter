@@ -1,11 +1,11 @@
 
 #include "config.h"
 #include "logger.h"
+#include "settings.h"
 #include "global.h"
 
 #include <QRegularExpression>
 #include <QElapsedTimer>
-#include <QSettings>
 #include <KLocalizedString>
 #include <QDir>
 #include <QFileInfo>
@@ -38,7 +38,7 @@ void Config::load()
 
     QStringList formats;
 
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
 
     settings.beginGroup("General");
     data.app.configVersion = settings.value( "configVersion", 0 ).toInt();
@@ -478,7 +478,7 @@ void Config::save()
 {
     writeServiceMenu();
 
-    QSettings settings("soundkonverterrc", QSettings::IniFormat);
+    QSettings settings = appSettings();
 
     settings.beginGroup("General");
     settings.setValue( "configVersion", SOUNDKONVERTER_VERSION_NUMBER );
