@@ -36,7 +36,7 @@ PlaylistOpener::PlaylistOpener( Config *_config, QWidget *parent, Qt::WindowFlag
 {
     setWindowTitle( i18n("Add playlist") );
     setWindowIcon( QIcon::fromTheme("view-media-playlist") );
-    // removed for Qt6
+
 
     const int fontHeight = QFontMetrics(QApplication::font()).boundingRect("M").size().height();
 
@@ -72,14 +72,12 @@ PlaylistOpener::PlaylistOpener( Config *_config, QWidget *parent, Qt::WindowFlag
     if( parent && width() > parent->width() )
         resize( QSize(parent->width()-fontHeight,sizeHint().height()) );
     QSettings settings = appSettings();
-    // removed KConfigGroup
     restoreGeometry( settings.value( "PlaylistOpener/geometry" ).toByteArray() );
 }
 
 PlaylistOpener::~PlaylistOpener()
 {
     QSettings settings = appSettings();
-    // removed KConfigGroup
     settings.setValue( "PlaylistOpener/geometry", saveGeometry() );
 }
 

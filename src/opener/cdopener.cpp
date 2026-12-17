@@ -15,7 +15,7 @@
 #include <QTextEdit>
 #include <QFileDialog>
 #include <QMessageBox>
-#include <QStandardPaths>
+
 #include <QHeaderView>
 #include <QInputDialog>
 #include <QIcon>

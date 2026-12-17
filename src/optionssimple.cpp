@@ -343,27 +343,7 @@ void OptionsSimple::profileChanged()
     somethingChanged();
 }
 
-// void OptionsSimple::formatChanged()
-// {
-//     QStringList errorList;
-//     cReplayGain->setEnabled( config->pluginLoader()->canReplayGain(cFormat->currentText(),currentPlugin,&errorList) );
-//     if( !cReplayGain->isEnabled() )
-//     {
-//         if( !errorList.isEmpty() )
-//         {
-//             errorList.prepend( i18n("Replay Gain is not supported for the %1 file format.\nPossible solutions are listed below.",cFormat->currentText()) );
-//         }
-//         else
-//         {
-//             errorList += i18n("Replay Gain is not supported for the %1 file format.\nPlease check your distribution's package manager in order to install an additional Replay Gain plugin.",cFormat->currentText());
-//         }
-//         cReplayGain->setToolTip( errorList.join("\n\n") );
-//     }
-//     else
-//     {
-//         cReplayGain->setToolTip( "" );
-//     }
-// }
+
 
 void OptionsSimple::outputDirectoryChanged()
 {

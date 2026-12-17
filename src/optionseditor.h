@@ -12,9 +12,9 @@
 #ifndef OPTIONSEDITOR_H
 #define OPTIONSEDITOR_H
 
-// #include <KPageWidget>
+
 #include <KPageDialog>
-#include <qlayout.h>
+#include <QLayout>
 
 class Options;
 class Config;

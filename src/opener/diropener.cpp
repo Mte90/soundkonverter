@@ -15,7 +15,7 @@
 #include <QListWidget>
 #include <QLineEdit>
 #include <QMessageBox>
-#include <QStandardPaths>
+
 #include <QFileDialog>
 #include <klocalizedstring.h>
 

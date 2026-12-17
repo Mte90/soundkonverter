@@ -89,8 +89,6 @@ private:
     void processNextBatch();
     void addDirInternal( const QUrl& directory, bool recursive, const QStringList& codecList, int conversionOptionsId );
 
-//     qulonglong spaceLeftForDirectory( const QString& dir );
-//     QStringList fullDiscs; // a list of mount points with volumes that don't have enougth space left
 
     QList<FileListItem*> selectedFiles;
 

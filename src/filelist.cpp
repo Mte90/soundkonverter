@@ -19,10 +19,10 @@
 #include <QIcon>
 #include <QAction>
 #include <QTimer>
-// #include <kactioncollection.h>
+
 #include <QMessageBox>
 #include <QStandardPaths>
-// #include <KDiskFreeSpaceInfo>
+
 #include <solid/device.h>
 #include <solid/block.h>
 #include <solid/opticaldrive.h>
@@ -77,8 +77,7 @@ FileList::FileList( Logger *_logger, Config *_config, QWidget *parent )
     grid->addWidget( pScanStatus, 1, 1 );
     grid->setColumnStretch( 1, 2 );
 
-    // we haven't got access to the action collection of soundKonverter, so let's create a new one
-//     actionCollection = new KActionCollection( this );
+
 
     editAction = new QAction( QIcon::fromTheme("view-list-text"), i18n("Edit options..."), this );
     connect( editAction, SIGNAL(triggered()), this, SLOT(showOptionsEditorDialog()) );
@@ -929,25 +928,6 @@ int FileList::convertingCount( bool includeWaiting ) // TODO use Convert
 
     return count;
 }
-
-// qulonglong FileList::spaceLeftForDirectory( const QString& dir )
-// {
-//     if( dir.isEmpty() )
-//         return 0;
-//
-//     KMountPoint::Ptr mp = KMountPoint::currentMountPoints().findByPath( dir );
-//     if( !mp )
-//         return 0;
-//
-//     KDiskFreeSpaceInfo job = KDiskFreeSpaceInfo::freeSpaceInfo( mp->mountPoint() );
-//     if( !job.isValid() )
-//         return 0;
-//
-//     KIO::filesize_t mBSize = job.size() / 1024 / 1024;
-//     KIO::filesize_t mBUsed = job.used() / 1024 / 1024;
-//
-//     return mBSize - mBUsed;
-// }
 
 void FileList::itemFinished( FileListItem *item, FileListItem::ReturnCode returnCode, bool waitingForAlbumGain )
 {

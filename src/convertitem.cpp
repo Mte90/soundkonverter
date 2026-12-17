@@ -2,7 +2,7 @@
 #include "convertitem.h"
 #include "filelistitem.h"
 
-#include <QStandardPaths>
+
 #include <QFile>
 #include <QDir>
 

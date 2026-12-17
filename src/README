@@ -1,4 +1,3 @@
-
 soundKonverter is a frontend to various audio converters.
 
 The key features are:
@@ -26,7 +25,7 @@ musepack        (musepack)                                              (musepac
 flake           (flac)
 mac             (ape)                                                   (ape)
 shorten         (shorten)                                               (shorten)
-wavpack         (wavpack)                                               (wavpack)
+wavpack         (wavpack)                                              (wavpack)
 ttaenc          (tta)                                                   (tta)
 opustools       (opus)                                                  (opus)
 speex           (speex)                                                 (speex)
@@ -85,21 +84,14 @@ Installation:
 This section describes install soundKonverter from its sources.
 If you prefer to use precompiled packages have a look at the corresponding section below.
 
-First you should make sure that all dependencies are installed.
-soundKonverter will need the following packages to compile:
-kde development packages version 4.4 or higher
-taglib development package version 1.4 or higher
-cdparanoia development package
-libkcddb (KF5Cddb) development package
-gettext-tools
-cmake
+For the list of required dependencies (Qt 6, KF6, cdparanoia, taglib) and quick build instructions see the README.md in the project root.
 All dependencies - and whether they are fulfilled - should be shown when running cmake.
 
-Then open a console and change to the soundKonverter source directory and execute the following commands:
+Then open a console, change to the soundKonverter source directory and execute the following commands:
 
 mkdir build
 cd build
-cmake -DCMAKE_INSTALL_PREFIX=`kde4-config --prefix` ..
+cmake ../src/
 make
 sudo make install
 
@@ -107,14 +99,11 @@ In order to compile soundKonverter with debug information the commands will look
 
 mkdir build
 cd build
-cmake -DCMAKE_INSTALL_PREFIX=`kde4-config --prefix` -DCMAKE_BUILD_TYPE=debugfull ..
+cmake -DCMAKE_BUILD_TYPE=debugfull ../src/
 make
 sudo make install
 
-Note: `kde4-config --prefix` should return the installation path of kde. On some systems you might need to use kde-config.
-Or you can just define a path by yourself, "/usr" will be fine for most systems.
-
-For installing soundKonverter to your home directory see Building Amarok Locally at: http://amarok.kde.org/wiki/2.0_Development_HowTo
+Note: by default soundKonverter is installed to the KDE installation prefix of your system, "/usr" will be fine for most systems.
 
 
 
@@ -128,19 +117,12 @@ sudo make uninstall
 or
 sudo xargs rm < install_manifest.txt
 
-In order to remove the soundKonverter configuration and kde integration, run the following commands:
+In order to remove the soundKonverter configuration and KDE integration, run the following commands:
 
-rm `kde4-config --localprefix`share/config/soundkonverterrc
-rm -r `kde4-config --localprefix`share/apps/soundkonverter
-rm `kde4-config --localprefix`share/kde4/services/ServiceMenus/add_replaygain_with_soundkonverter.desktop
-rm `kde4-config --localprefix`share/kde4/services/ServiceMenus/convert_with_soundkonverter.desktop
-
-this will - depending on the location of your local kde directory - result in something like:
-
-rm ~/.kde4/share/config/soundkonverterrc
-rm -r ~/.kde4/share/apps/soundkonverter
-rm ~/.kde4/share/kde4/services/ServiceMenus/add_replaygain_with_soundkonverter.desktop
-rm ~/.kde4/share/kde4/services/ServiceMenus/convert_with_soundkonverter.desktop
+rm ~/.config/soundkonverterrc
+rm -r ~/.local/share/soundkonverter
+rm ~/.local/share/kf6/services/ServiceMenus/add_replaygain_with_soundkonverter.desktop
+rm ~/.local/share/kf6/services/ServiceMenus/convert_with_soundkonverter.desktop
 
 
 
@@ -169,7 +151,7 @@ git pull
 
 
 Reporting bugs - please report every bug you find, that's the only way I can fix it:
-====================================================================================
+===================================================================================
 You can either leave a comment at http://kde-apps.org/content/show.php?content=29024
 or write me a mail to hessijames@gmail.com
 but the best way is to create an issue at https://github.com/dfaust/soundkonverter/issues

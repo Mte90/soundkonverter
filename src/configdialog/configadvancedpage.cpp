@@ -21,7 +21,7 @@
 #include <QLabel>
 #include <QCheckBox>
 #include <QComboBox>
-#include <QStandardPaths>
+
 
 
 ConfigAdvancedPage::ConfigAdvancedPage( Config *_config, QWidget *parent )

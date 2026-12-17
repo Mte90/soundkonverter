@@ -105,7 +105,7 @@ void soundKonverter::addConvertFiles( const QStringList& urls, const QString& pr
 {
     QList<QUrl> urlList;
     for( const QString& url : urls )
-        urlList.append(QUrl::fromUserInput(url));
+        urlList.append(QUrl::fromLocalFile(url));
     m_view->addConvertFiles( urlList, profile, format, directory, notifyCommand );
 }
 
@@ -114,7 +114,7 @@ void soundKonverter::addReplayGainFiles( const QStringList& urls )
     showReplayGainScanner();
     QList<QUrl> urlList;
     for( const QString& url : urls )
-        urlList.append(QUrl::fromUserInput(url));
+        urlList.append(QUrl::fromLocalFile(url));
     replayGainScanner.data()->addFiles( urlList );
 }
 

@@ -623,7 +623,7 @@ void Convert::writeTags( ConvertItem *item )
 //
 //     item->convertProcess->clearProgram();
 //
-//     QString userscript = locate( "data", "soundkonverter/userscript.sh" );
+
 //     if( userscript == "" ) executeNextStep( item );
 //
 //     *(item->convertProcess) << userscript;
@@ -1095,7 +1095,7 @@ void Convert::add( FileListItem *fileListItem )
 
     if( !newItem->inputUrl.isLocalFile() && fileListItem->track == -1 )
         newItem->mode = ConvertItem::Mode( newItem->mode | ConvertItem::get );
-//     if( (!newItem->inputUrl.isLocalFile() && item->track == -1) || newItem->inputUrl.url().toAscii() != newItem->inputUrl.url() )
+
 //         newItem->mode = ConvertItem::Mode( newItem->mode | ConvertItem::get );
 
     newItem->updateTimes();

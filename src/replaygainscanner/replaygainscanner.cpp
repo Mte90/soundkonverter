@@ -31,7 +31,7 @@ ReplayGainScanner::ReplayGainScanner( Config* _config, Logger* _logger, bool sho
     config( _config ),
     logger( _logger )
 {
-    // removed for Qt6
+
 
     setWindowTitle( i18n("Replay Gain tool") );
     setWindowIcon( QIcon::fromTheme("soundkonverter-replaygain") );
@@ -117,14 +117,12 @@ ReplayGainScanner::ReplayGainScanner( Config* _config, Logger* _logger, bool sho
 
     resize( QSize(60*fontHeight,40*fontHeight) );
     QSettings settings = appSettings();
-    // removed KConfigGroup
     restoreGeometry( settings.value( "ReplayGainScanner/geometry" ).toByteArray() );
 }
 
 ReplayGainScanner::~ReplayGainScanner()
 {
     QSettings settings = appSettings();
-    // removed KConfigGroup
     settings.setValue( "ReplayGainScanner/geometry", saveGeometry() );
 }
 
