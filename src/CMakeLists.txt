@@ -15,7 +15,7 @@ set(QT_DEFAULT_MAJOR_VERSION 6)
 
 project(soundkonverter)
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 
 # show more warnings
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
@@ -51,9 +51,7 @@ if(NOT KF6Cddb_FOUND)
     find_package(KCddb6 QUIET)
 endif()
 set(HAVE_CDBD ${KF6Cddb_FOUND} ${KCddb6_FOUND})
-# Phonon is optional - try Qt6 version first, fallback to none if not available
-find_package(Phonon4Qt6 QUIET)
-set(HAVE_PHONON ${Phonon4Qt6_FOUND})
+find_package(Phonon4Qt6 REQUIRED)
 
 
 # additional libs
@@ -140,18 +138,10 @@ set(soundkonverter_SRCS
 )
 
 add_executable(soundkonverter ${soundkonverter_SRCS})
-if(HAVE_PHONON)
-    if(KF6Cddb_FOUND)
-        target_link_libraries(soundkonverter KF6::XmlGui KF6::WidgetsAddons KF6::KIOFileWidgets KF6::KIOCore KF6::Solid KF6::Cddb Phonon::phonon4qt6 Taglib::Taglib ${CDPARANOIA_LIBRARIES} soundkonvertercore)
-    elseif(KCddb6_FOUND)
-        target_link_libraries(soundkonverter KF6::XmlGui KF6::WidgetsAddons KF6::KIOFileWidgets KF6::KIOCore KF6::Solid KCddb6 Phonon::phonon4qt6 Taglib::Taglib ${CDPARANOIA_LIBRARIES} soundkonvertercore)
-    endif()
-else()
-    if(KF6Cddb_FOUND)
-        target_link_libraries(soundkonverter KF6::XmlGui KF6::WidgetsAddons KF6::KIOFileWidgets KF6::KIOCore KF6::Solid KF6::Cddb Taglib::Taglib ${CDPARANOIA_LIBRARIES} soundkonvertercore)
-    elseif(KCddb6_FOUND)
-        target_link_libraries(soundkonverter KF6::XmlGui KF6::WidgetsAddons KF6::KIOFileWidgets KF6::KIOCore KF6::Solid KCddb6 Taglib::Taglib ${CDPARANOIA_LIBRARIES} soundkonvertercore)
-    endif()
+if(KF6Cddb_FOUND)
+    target_link_libraries(soundkonverter KF6::XmlGui KF6::WidgetsAddons KF6::KIOFileWidgets KF6::KIOCore KF6::Solid KF6::Cddb Phonon::phonon4qt6 Taglib::Taglib ${CDPARANOIA_LIBRARIES} soundkonvertercore)
+elseif(KCddb6_FOUND)
+    target_link_libraries(soundkonverter KF6::XmlGui KF6::WidgetsAddons KF6::KIOFileWidgets KF6::KIOCore KF6::Solid KCddb6 Phonon::phonon4qt6 Taglib::Taglib ${CDPARANOIA_LIBRARIES} soundkonvertercore)
 endif()
 
 install(TARGETS soundkonverter DESTINATION ${BIN_INSTALL_DIR})

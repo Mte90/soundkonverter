@@ -597,7 +597,7 @@ void Config::writeServiceMenu()
     content += "Icon=soundkonverter\n";
     content += "Exec=soundkonverter %F\n";
 
-    QString convertActionFileName = QStandardPaths::locate(QStandardPaths::GenericDataLocation, "ServiceMenus/convert_with_soundkonverter.desktop" );
+    QString convertActionFileName = QStandardPaths::locate(QStandardPaths::GenericDataLocation, "kf6/services/ServiceMenus/convert_with_soundkonverter.desktop");
     if( convertActionFileName.isEmpty() )
         convertActionFileName = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/kf6/services/ServiceMenus/convert_with_soundkonverter.desktop";
     if( ( data.general.actionMenuConvertMimeTypes != mimeTypes || !QFile::exists(convertActionFileName) ) && mimeTypes.count() > 0 )
@@ -636,7 +636,7 @@ void Config::writeServiceMenu()
     content += "Icon=soundkonverter-replaygain\n";
     content += "Exec=soundkonverter --replaygain %F\n";
 
-    QString replaygainActionFileName = QStandardPaths::locate(QStandardPaths::GenericDataLocation, "ServiceMenus/add_replaygain_with_soundkonverter.desktop" );
+    QString replaygainActionFileName = QStandardPaths::locate(QStandardPaths::GenericDataLocation, "kf6/services/ServiceMenus/add_replaygain_with_soundkonverter.desktop");
     if( replaygainActionFileName.isEmpty() )
         replaygainActionFileName = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/kf6/services/ServiceMenus/add_replaygain_with_soundkonverter.desktop";
     if( ( data.general.actionMenuReplayGainMimeTypes != mimeTypes || !QFile::exists(replaygainActionFileName) ) && mimeTypes.count() > 0 )
